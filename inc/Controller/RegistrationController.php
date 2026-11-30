@@ -10,7 +10,7 @@ class RegistrationController extends AbstractController
     {
         $eventId = (int) $request->get_param('event_id');
 
-        $useCaseBus = $this->getService('wolf.use_case_bus');
+        $useCaseBus = $this->getService('wolf.use-case.bus');
 
         try {
             $res = $useCaseBus->execute('wolf-events.get_event', ['id' => $eventId]);
@@ -47,7 +47,7 @@ class RegistrationController extends AbstractController
             }
         }
 
-        $useCaseBus = $this->getService('wolf.use_case_bus');
+        $useCaseBus = $this->getService('wolf.use-case.bus');
 
         try {
             $result = $useCaseBus->execute('wolf-events.register_to_event', [
@@ -73,7 +73,7 @@ class RegistrationController extends AbstractController
         $file = $request->get_json_params()['file'] ?? null;
         $mimeType = $request->get_json_params()['mime_type'] ?? null;
 
-        $res = $this->getService('wolf.use_case_bus')->execute('wolf-events.upload_file', [
+        $res = $this->getService('wolf.use-case.bus')->execute('wolf-events.upload_file', [
             'id' => $eventId,
             'file' => $file,
             'mime_type' => $mimeType
@@ -87,7 +87,7 @@ class RegistrationController extends AbstractController
         $eventId = (int) $request->get_param('event_id');
         $file = $request->get_json_params()['file'] ?? null;
 
-        $res = $this->getService('wolf.use_case_bus')->execute('wolf-events.remove_file', ['id' => $eventId, 'file' => $file]);
+        $res = $this->getService('wolf.use-case.bus')->execute('wolf-events.remove_file', ['id' => $eventId, 'file' => $file]);
 
         return $res;
     }
@@ -97,7 +97,7 @@ class RegistrationController extends AbstractController
         $eventId = (int) $request->get_param('event_id');
         $file = $request->get_json_params()['file'] ?? null;
 
-        $res = $this->getService('wolf.use_case_bus')->execute('wolf-events.download_file', ['id' => $eventId, 'file' => $file]);
+        $res = $this->getService('wolf.use-case.bus')->execute('wolf-events.download_file', ['id' => $eventId, 'file' => $file]);
 
         return $res;
     }
@@ -117,7 +117,7 @@ class RegistrationController extends AbstractController
         }
 
         try {
-            return $this->getService('wolf.use_case_bus')->execute('wolf-events.check_member_exists', $requestData);
+            return $this->getService('wolf.use-case.bus')->execute('wolf-events.check_member_exists', $requestData);
         } catch (\Throwable $e) {
             return new \WP_Error('member_check_error', $e->getMessage(), ['status' => 400]);
         }
