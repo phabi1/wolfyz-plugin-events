@@ -86,7 +86,7 @@ export function SummaryStep() {
 		try {
 			const data = await registerToEvent( id, payload );
 
-			setSubmitted( true );
+			setSubmitted( true, data?.payment_url || null );
 
 			if ( data?.payment_url ) {
 				window.location.assign( data.payment_url );

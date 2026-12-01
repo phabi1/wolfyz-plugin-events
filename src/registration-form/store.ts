@@ -49,7 +49,8 @@ type State = {
 	setQuantity: ( ticketId: number, quantity: number ) => void;
 	setParticipants: ( value: Participant[] ) => void;
 	setContact: ( value: Contact ) => void;
-	setSubmitted: ( value: boolean ) => void;
+	/** paymentUrl: page the visitor is sent to (null: nothing to pay online). */
+	setSubmitted: ( value: boolean, paymentUrl?: string | null ) => void;
 	setError: ( value: any ) => void;
 };
 
@@ -175,7 +176,8 @@ const store = create< State >( ( set ) => ( {
 		} ),
 	setParticipants: ( participants ) => set( { participants } ),
 	setContact: ( contact ) => set( { contact } ),
-	setSubmitted: ( submitted ) => set( { submitted } ),
+	setSubmitted: ( submitted, paymentUrl = null ) =>
+		set( { submitted, paymentUrl } ),
 } ) );
 
 export const useRegistrationStore = store;

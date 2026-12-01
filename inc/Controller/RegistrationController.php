@@ -3,6 +3,7 @@
 namespace Wolf\Events\Controller;
 
 use Wolf\Core\Mvc\Controller\AbstractController;
+use Wolf\Events\Exception\RegistrationRefusedException;
 
 class RegistrationController extends AbstractController
 {
@@ -54,18 +55,21 @@ class RegistrationController extends AbstractController
                 'event_id' => $eventId,
                 'contact' => $contact,
                 'participants' => $participants,
-                'payment_method' => isset($data['payment_method']) ? sanitize_text_field((string) $data['payment_method']) : null,
+                'payment_method' => is_string($data['payment_method'] ?? null) ? sanitize_text_field($data['payment_method']) : null,
+                'message' => is_string($data['message'] ?? null) ? sanitize_textarea_field($data['message']) : null,
             ]);
 
             return [
                 'success' => true,
                 'payment_url' => $result['payment_url'] ?? null
             ];
-        } catch (\Exception $e) {
+        } catch (RegistrationRefusedException $e) {
             return new \WP_Error('registration_error', $e->getMessage(), ['status' => 400]);
+        } catch (\Throwable $e) {
+            // Shown to the visitor: no technical detail (e.g. token provider).
+            error_log('wolf-events: registration to event ' . $eventId . ' failed: ' . $e->getMessage());
+            return new \WP_Error('registration_error', RegistrationRefusedException::GENERIC, ['status' => 500]);
         }
-
-
     }
 
     public function uploadFileAction($request)

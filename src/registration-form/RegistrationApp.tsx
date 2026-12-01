@@ -13,11 +13,25 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	const loading = useRegistrationStore( ( state ) => state.loading );
 	const event = useRegistrationStore( ( state ) => state.event );
 	const submitted = useRegistrationStore( ( state ) => state.submitted );
+	const paymentUrl = useRegistrationStore( ( state ) => state.paymentUrl );
+	const setSubmitted = useRegistrationStore( ( state ) => state.setSubmitted );
 	const init = useRegistrationStore( ( state ) => state.init );
 
 	useEffect( () => {
 		init( +eventId );
 	}, [ eventId ] );
+
+	// Back from the payment page, the browser may restore this page as it
+	// was (redirecting): show the summary again so that the visitor can pay.
+	useEffect( () => {
+		const onPageShow = ( event: PageTransitionEvent ) => {
+			if ( event.persisted && useRegistrationStore.getState().paymentUrl ) {
+				setSubmitted( false );
+			}
+		};
+		window.addEventListener( 'pageshow', onPageShow );
+		return () => window.removeEventListener( 'pageshow', onPageShow );
+	}, [] );
 
 	if ( loading ) {
 		return <p>{ __( 'Loading...', TEXT_DOMAIN ) }</p>;
@@ -33,6 +47,17 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	}
 	if ( event.registration_end && now > event.registration_end ) {
 		return <p>{ __( 'Registration has ended', TEXT_DOMAIN ) }</p>;
+	}
+
+	if ( submitted && paymentUrl ) {
+		return (
+			<p className="we-registration-confirmation">
+				{ __( 'Redirection vers le paiement...', TEXT_DOMAIN ) }{ ' ' }
+				<a href={ paymentUrl }>
+					{ __( 'Cliquez ici si rien ne se passe.', TEXT_DOMAIN ) }
+				</a>
+			</p>
+		);
 	}
 
 	// Without a payment page (free registration), the visitor stays here.
