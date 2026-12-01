@@ -3,6 +3,7 @@ import { Ticket } from './models/ticket';
 import { getRegistration } from './services/registration';
 import { Participant } from './models/participant';
 import { Contact } from './models/contact';
+import { PaymentMethod } from './models/payment-method';
 
 function updateTicketLimit(
 	remainingTickets: number | null,
@@ -37,6 +38,7 @@ type State = {
 	remainingTickets: number | null;
 	participants: Participant[];
 	contact: Contact;
+	paymentMethods: PaymentMethod[];
 	submitted: boolean;
 	paymentUrl: string | null;
 
@@ -74,6 +76,7 @@ const store = create< State >( ( set ) => ( {
 		phone: '',
 		message: '',
 	},
+	paymentMethods: [],
 	submitted: false,
 	paymentUrl: null,
 	init: ( id: number ) => {
@@ -89,6 +92,7 @@ const store = create< State >( ( set ) => ( {
 				phone: '',
 				message: '',
 			},
+			paymentMethods: [],
 			submitted: false,
 			error: null,
 			paymentUrl: null,
@@ -133,6 +137,7 @@ const store = create< State >( ( set ) => ( {
 					};
 				} ),
 				remainingTickets,
+				paymentMethods: registration.payment_methods || [],
 			} );
 		} );
 	},

@@ -35,6 +35,18 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 		return <p>{ __( 'Registration has ended', TEXT_DOMAIN ) }</p>;
 	}
 
+	// Without a payment page (free registration), the visitor stays here.
+	if ( submitted ) {
+		return (
+			<p className="we-registration-confirmation">
+				{ __(
+					'Votre inscription est enregistree. Merci !',
+					TEXT_DOMAIN
+				) }
+			</p>
+		);
+	}
+
 	return (
 		<>
 			<div>{ event.title }</div>

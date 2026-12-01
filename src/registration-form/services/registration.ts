@@ -1,3 +1,4 @@
+import type { PaymentMethod } from '../models/payment-method';
 import type { TicketField } from '../models/ticket-field';
 
 type EventRegistrationInfo = {
@@ -20,6 +21,7 @@ type EventRegistrationInfo = {
 		participant_max: number;
 		participant_nb: number;
 	}[];
+	payment_methods?: PaymentMethod[];
 };
 
 type EventRegistrationRequest = {
@@ -30,6 +32,7 @@ type EventRegistrationRequest = {
 		phone: string;
 	};
 	message: string;
+	payment_method?: string;
 	participants: {
 		firstname: string;
 		lastname: string;
@@ -88,9 +91,17 @@ export async function registerToEvent(
 		body: JSON.stringify( payload ),
 	} );
 
-	const data = response.json();
+	const data = await response.json();
+
+	if ( ! response.ok ) {
+		throw new RegistrationError( data?.message || 'registration_error' );
+	}
+
 	return data;
 }
+
+/** Registration refused by the server (message to show to the user). */
+export class RegistrationError extends Error {}
 
 export async function checkMemberExists(
 	eventId: number,

@@ -54,6 +54,7 @@ class RegistrationController extends AbstractController
                 'event_id' => $eventId,
                 'contact' => $contact,
                 'participants' => $participants,
+                'payment_method' => isset($data['payment_method']) ? sanitize_text_field((string) $data['payment_method']) : null,
             ]);
 
             return [
