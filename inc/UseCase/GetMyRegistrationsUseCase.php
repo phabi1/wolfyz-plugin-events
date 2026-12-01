@@ -5,7 +5,7 @@ namespace Wolf\Events\UseCase;
 use GuzzleHttp\Exception\ClientException;
 use Wolf\Api\ClientFactory;
 use Wolf\Core\UseCase\UseCaseInterface;
-use Wolf\Events\Auth\CurrentUser;
+use Wolf\Api\CurrentUser;
 
 /**
  * Event registrations of the signed-in user, read from the club API with the
