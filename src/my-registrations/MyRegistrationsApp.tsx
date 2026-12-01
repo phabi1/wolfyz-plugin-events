@@ -83,6 +83,13 @@ function RegistrationCard( { registration }: { registration: MyRegistration } ) 
 				{ __( 'Montant :', TEXT_DOMAIN ) }{ ' ' }
 				<strong>{ formatPrice( registration.amount ) }</strong>
 			</p>
+			{ registration.pay_url && (
+				<p className="we-my-registrations__pay">
+					<a className="wp-element-button" href={ registration.pay_url }>
+						{ __( 'Payer mon inscription', TEXT_DOMAIN ) }
+					</a>
+				</p>
+			) }
 		</li>
 	);
 }

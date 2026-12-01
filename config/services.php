@@ -29,6 +29,14 @@
         ],
         'shared' => false
     ],
+    'wolf-events.use_case.checkout_payment' => [
+        'class' => \Wolf\Events\UseCase\CheckoutPaymentUseCase::class,
+        'arguments' => ['@wolf-api.client'],
+        'tags' => [
+            ['name' => 'use_case', 'value' => 'wolf-events.checkout_payment']
+        ],
+        'shared' => false
+    ],
     'wolf-events.use_case.upload_file' => [
         'class' => \Wolf\Events\UseCase\UploadFileUseCase::class,
         'arguments' => ['@wolf-api.client'],

@@ -16,6 +16,8 @@ export type MyRegistration = {
 		lastname: string;
 		ticket: string | null;
 	}[];
+	/** Payment page of a registration still to pay. */
+	pay_url?: string | null;
 };
 
 /** Thrown when the user must sign in again with their club account. */
