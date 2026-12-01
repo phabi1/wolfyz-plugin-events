@@ -26,6 +26,9 @@ class Plugin
         $api = new Api();
         $api->setup();
 
+        // "Mes événements" section of the profile page (wolf-profile plugin)
+        (new Profile\EventsSection())->register();
+
         $this->registerBlocks();
     }
 
