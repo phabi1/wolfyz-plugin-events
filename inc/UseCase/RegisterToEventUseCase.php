@@ -11,7 +11,7 @@ use Wolf\Core\UseCase\UseCaseInterface;
 use Wolf\Core\Entity\EntityManager;
 use Wolf\Events\Entity\Repository\EventRepository;
 use Wolf\Events\Entity\Repository\TicketRepository;
-use Wolf\Events\Auth\CurrentUser;
+use Wolf\Api\CurrentUser;
 
 class RegisterToEventUseCase implements UseCaseInterface
 {
