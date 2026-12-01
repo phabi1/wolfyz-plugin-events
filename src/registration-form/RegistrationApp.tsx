@@ -14,7 +14,12 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	const event = useRegistrationStore( ( state ) => state.event );
 	const submitted = useRegistrationStore( ( state ) => state.submitted );
 	const paymentUrl = useRegistrationStore( ( state ) => state.paymentUrl );
+	const payUrl = useRegistrationStore( ( state ) => state.payUrl );
+	const paymentLeft = useRegistrationStore( ( state ) => state.paymentLeft );
 	const setSubmitted = useRegistrationStore( ( state ) => state.setSubmitted );
+	const setPaymentLeft = useRegistrationStore(
+		( state ) => state.setPaymentLeft
+	);
 	const init = useRegistrationStore( ( state ) => state.init );
 
 	useEffect( () => {
@@ -22,10 +27,18 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	}, [ eventId ] );
 
 	// Back from the payment page, the browser may restore this page as it
-	// was (redirecting): show the summary again so that the visitor can pay.
+	// was (redirecting). The registration exists: offer its payment page
+	// (registering again would create a second one); without it, show the
+	// summary again.
 	useEffect( () => {
 		const onPageShow = ( event: PageTransitionEvent ) => {
-			if ( event.persisted && useRegistrationStore.getState().paymentUrl ) {
+			const state = useRegistrationStore.getState();
+			if ( ! event.persisted || ! state.paymentUrl ) {
+				return;
+			}
+			if ( state.payUrl ) {
+				setPaymentLeft( true );
+			} else {
 				setSubmitted( false );
 			}
 		};
@@ -47,6 +60,22 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	}
 	if ( event.registration_end && now > event.registration_end ) {
 		return <p>{ __( 'Registration has ended', TEXT_DOMAIN ) }</p>;
+	}
+
+	if ( submitted && paymentLeft && payUrl ) {
+		return (
+			<div className="we-registration-confirmation">
+				<p>
+					{ __(
+						"Votre inscription est enregistree, mais le paiement n'est pas termine.",
+						TEXT_DOMAIN
+					) }
+				</p>
+				<a className="wp-element-button" href={ payUrl }>
+					{ __( 'Payer mon inscription', TEXT_DOMAIN ) }
+				</a>
+			</div>
+		);
 	}
 
 	if ( submitted && paymentUrl ) {

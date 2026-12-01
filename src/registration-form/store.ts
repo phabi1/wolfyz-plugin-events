@@ -41,6 +41,10 @@ type State = {
 	paymentMethods: PaymentMethod[];
 	submitted: boolean;
 	paymentUrl: string | null;
+	/** Payment page of the registration (to pay later), when it exists. */
+	payUrl: string | null;
+	/** Back from the payment page without having paid (bfcache). */
+	paymentLeft: boolean;
 
 	init: ( id: number ) => void;
 	setStep: ( index: number ) => void;
@@ -50,7 +54,12 @@ type State = {
 	setParticipants: ( value: Participant[] ) => void;
 	setContact: ( value: Contact ) => void;
 	/** paymentUrl: page the visitor is sent to (null: nothing to pay online). */
-	setSubmitted: ( value: boolean, paymentUrl?: string | null ) => void;
+	setSubmitted: (
+		value: boolean,
+		paymentUrl?: string | null,
+		payUrl?: string | null
+	) => void;
+	setPaymentLeft: ( value: boolean ) => void;
 	setError: ( value: any ) => void;
 };
 
@@ -80,6 +89,8 @@ const store = create< State >( ( set ) => ( {
 	paymentMethods: [],
 	submitted: false,
 	paymentUrl: null,
+	payUrl: null,
+	paymentLeft: false,
 	init: ( id: number ) => {
 		set( { id } );
 		set( {
@@ -97,6 +108,8 @@ const store = create< State >( ( set ) => ( {
 			submitted: false,
 			error: null,
 			paymentUrl: null,
+			payUrl: null,
+			paymentLeft: false,
 		} );
 		set( { loading: true } );
 		getRegistration( id ).then( ( registration ) => {
@@ -176,8 +189,9 @@ const store = create< State >( ( set ) => ( {
 		} ),
 	setParticipants: ( participants ) => set( { participants } ),
 	setContact: ( contact ) => set( { contact } ),
-	setSubmitted: ( submitted, paymentUrl = null ) =>
-		set( { submitted, paymentUrl } ),
+	setSubmitted: ( submitted, paymentUrl = null, payUrl = null ) =>
+		set( { submitted, paymentUrl, payUrl, paymentLeft: false } ),
+	setPaymentLeft: ( paymentLeft ) => set( { paymentLeft } ),
 } ) );
 
 export const useRegistrationStore = store;

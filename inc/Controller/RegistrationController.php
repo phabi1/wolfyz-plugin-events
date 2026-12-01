@@ -4,6 +4,7 @@ namespace Wolf\Events\Controller;
 
 use Wolf\Core\Mvc\Controller\AbstractController;
 use Wolf\Events\Exception\RegistrationRefusedException;
+use Wolf\Events\PayLink;
 
 class RegistrationController extends AbstractController
 {
@@ -59,9 +60,16 @@ class RegistrationController extends AbstractController
                 'message' => is_string($data['message'] ?? null) ? sanitize_textarea_field($data['message']) : null,
             ]);
 
+            $paymentUrl = $result['payment_url'] ?? null;
+
             return [
                 'success' => true,
-                'payment_url' => $result['payment_url'] ?? null
+                'payment_url' => $paymentUrl,
+                // To come back to the payment if the visitor leaves the
+                // payment page before paying.
+                'pay_url' => $paymentUrl && isset($result['checkout_id'], $result['token'])
+                    ? PayLink::url($eventId, (int) $result['checkout_id'], (string) $result['token'])
+                    : null,
             ];
         } catch (RegistrationRefusedException $e) {
             return new \WP_Error('registration_error', $e->getMessage(), ['status' => 400]);

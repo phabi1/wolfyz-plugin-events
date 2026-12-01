@@ -45,6 +45,8 @@ type EventRegistrationRequest = {
 type EventRegistrationResponse = {
 	success: boolean;
 	payment_url?: string;
+	/** Payment page of the registration, to pay later. */
+	pay_url?: string | null;
 	errors: string[];
 };
 

@@ -6,6 +6,7 @@ use GuzzleHttp\Exception\ClientException;
 use Wolf\Api\ClientFactory;
 use Wolf\Core\UseCase\UseCaseInterface;
 use Wolf\Api\CurrentUser;
+use Wolf\Events\PayLink;
 
 /**
  * Event registrations of the signed-in user, read from the club API with the
@@ -33,7 +34,19 @@ class GetMyRegistrationsUseCase implements UseCaseInterface
         }
 
         $data = json_decode((string) $response->getBody(), true);
+        $items = is_array($data['items'] ?? null) ? $data['items'] : [];
 
-        return ['items' => is_array($data['items'] ?? null) ? $data['items'] : []];
+        // The token of a registration still to pay becomes the link to its
+        // payment page; it is never sent to the browser as is.
+        foreach ($items as &$item) {
+            $token = $item['token'] ?? null;
+            unset($item['token']);
+            $item['pay_url'] = is_string($token) && $token !== ''
+                ? PayLink::url((int) ($item['event']['id'] ?? 0), (int) ($item['id'] ?? 0), $token)
+                : null;
+        }
+        unset($item);
+
+        return ['items' => $items];
     }
 }
