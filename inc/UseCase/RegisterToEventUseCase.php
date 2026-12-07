@@ -65,6 +65,9 @@ class RegisterToEventUseCase implements UseCaseInterface
         if ($message !== null && str_contains($message, 'Invalid payment method')) {
             return 'Moyen de paiement invalide, veuillez en choisir un autre.';
         }
+        if ($message !== null && str_contains($message, 'Registration closed')) {
+            return 'Les inscriptions sont closes.';
+        }
         return RegistrationRefusedException::GENERIC;
     }
 }
