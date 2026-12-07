@@ -15,6 +15,7 @@ class Api implements ContainerAwareInterface
         add_action('rest_api_init', function () {
             $this->registerRegistrationRoutes();
             $this->registerMyRegistrationsRoutes();
+            $this->registerEventsRoutes();
         });
     }
 
@@ -29,6 +30,19 @@ class Api implements ContainerAwareInterface
     public function getController($controllerName)
     {
         return $this->getContainer()->get($controllerName);
+    }
+
+    /** Events to choose from in the editor (registration button block). */
+    protected function registerEventsRoutes()
+    {
+        $controller = $this->getController('wolf-events.controller.events');
+        register_rest_route('wolf-events/v1', '/events', [
+            'methods' => 'GET',
+            'callback' => [$controller, 'list'],
+            'permission_callback' => function () {
+                return current_user_can('edit_posts');
+            },
+        ]);
     }
 
     /**
