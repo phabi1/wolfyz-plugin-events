@@ -18,11 +18,14 @@ class Plugin
 
     public function setup()
     {
-        Migrator::upgrade('wolf-events', WOLF_EVENTS_PLUGIN_DIR, __NAMESPACE__, WOLF_EVENTS_PLUGIN_VERSION);
     }
 
     public function init()
     {
+        // On init, not plugins_loaded: the migrations create pages, which
+        // needs the rewrite rules and the post types.
+        Migrator::upgrade('wolf-events', WOLF_EVENTS_PLUGIN_DIR, __NAMESPACE__, WOLF_EVENTS_PLUGIN_VERSION);
+
         $api = new Api();
         $api->setup();
 
