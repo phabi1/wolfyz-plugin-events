@@ -7,8 +7,8 @@ type EventRegistrationInfo = {
 		title: string;
 		event_start: number;
 		event_end: number;
-		regstration_start?: number;
-		regstration_end?: number;
+		registration_start?: number;
+		registration_end?: number;
 		participant_max: number;
 		participant_nb: number;
 	};
