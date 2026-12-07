@@ -10,15 +10,18 @@ function updateTicketLimit(
 	max: number | null,
 	quantity: number
 ) {
+	// No maximum on the ticket: saved as 0 (or null) by the club.
+	const ticketRemaining = max && max > 0 ? max - ( quantity || 0 ) : null;
+
 	let limit = null;
-	if ( remainingTickets !== null && max !== null ) {
-		limit = Math.min( remainingTickets, max - quantity );
-	} else if ( max !== null ) {
-		limit = max - quantity;
+	if ( remainingTickets !== null && ticketRemaining !== null ) {
+		limit = Math.min( remainingTickets, ticketRemaining );
+	} else if ( ticketRemaining !== null ) {
+		limit = ticketRemaining;
 	} else if ( remainingTickets !== null ) {
 		limit = remainingTickets;
 	}
-	return limit;
+	return limit === null ? null : Math.max( limit, 0 );
 }
 
 type State = {
