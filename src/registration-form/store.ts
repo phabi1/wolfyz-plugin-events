@@ -120,9 +120,9 @@ const store = create< State >( ( set ) => ( {
 				event: {
 					title: registration.event.title,
 					registration_start:
-						registration.event.regstration_start || null,
+						registration.event.registration_start || null,
 					registration_end:
-						registration.event.regstration_end || null,
+						registration.event.registration_end || null,
 					participant_max: registration.event.participant_max || 0,
 					participant_nb: registration.event.participant_nb,
 				},

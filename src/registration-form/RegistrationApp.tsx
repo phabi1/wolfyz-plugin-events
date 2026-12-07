@@ -56,10 +56,10 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 
 	const now = Date.now() / 1000;
 	if ( event.registration_start && now < event.registration_start ) {
-		return <p>{ __( 'Registration has not started yet', TEXT_DOMAIN ) }</p>;
+		return <p>{ __( 'Les inscriptions ne sont pas encore ouvertes.', TEXT_DOMAIN ) }</p>;
 	}
 	if ( event.registration_end && now > event.registration_end ) {
-		return <p>{ __( 'Registration has ended', TEXT_DOMAIN ) }</p>;
+		return <p>{ __( 'Les inscriptions sont closes.', TEXT_DOMAIN ) }</p>;
 	}
 
 	if ( submitted && paymentLeft && payUrl ) {
