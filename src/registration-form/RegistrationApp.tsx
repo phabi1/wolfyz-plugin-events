@@ -101,9 +101,9 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 		);
 	}
 
+	// The page title already shows the event title (RegistrationPageTitle).
 	return (
 		<>
-			<div>{ event.title }</div>
 			<Stepper>
 				<Step label={ __( 'Tickets', TEXT_DOMAIN ) }>
 					<TicketSelectionStep />
