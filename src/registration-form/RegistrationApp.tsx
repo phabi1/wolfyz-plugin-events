@@ -4,6 +4,7 @@ import { ContactStep } from './components/steps/ContactStep';
 import { ParticipantsStep } from './components/steps/ParticipantsStep';
 import { SummaryStep } from './components/steps/SummaryStep';
 import { TicketSelectionStep } from './components/steps/TicketSelectionStep';
+import { Loader } from './components/ui/Loader';
 import { Step } from './components/ui/stepper/Step';
 import { Stepper } from './components/ui/stepper/Stepper';
 import { TEXT_DOMAIN } from './constants';
@@ -47,11 +48,11 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	}, [] );
 
 	if ( loading ) {
-		return <p>{ __( 'Loading...', TEXT_DOMAIN ) }</p>;
+		return <Loader />;
 	}
 
 	if ( ! event ) {
-		return <p>{ __( 'Event not found', TEXT_DOMAIN ) }</p>;
+		return <p>{ __( 'Évènement introuvable.', TEXT_DOMAIN ) }</p>;
 	}
 
 	const now = Date.now() / 1000;
@@ -105,7 +106,7 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 	return (
 		<>
 			<Stepper>
-				<Step label={ __( 'Tickets', TEXT_DOMAIN ) }>
+				<Step label={ __( 'Billets', TEXT_DOMAIN ) }>
 					<TicketSelectionStep />
 				</Step>
 				<Step label={ __( 'Participants', TEXT_DOMAIN ) }>
@@ -114,7 +115,7 @@ export function RegistrationApp( { eventId }: { eventId: string } ) {
 				<Step label={ __( 'Contact', TEXT_DOMAIN ) }>
 					<ContactStep />
 				</Step>
-				<Step label={ __( 'Summary', TEXT_DOMAIN ) }>
+				<Step label={ __( 'Récapitulatif', TEXT_DOMAIN ) }>
 					<SummaryStep />
 				</Step>
 			</Stepper>
