@@ -32,6 +32,9 @@ class Plugin
         // "Mes événements" section of the profile page (wolf-profile plugin)
         (new Profile\EventsSection())->register();
 
+        // Title of the event on the registration page
+        (new RegistrationPageTitle())->register();
+
         $this->registerBlocks();
     }
 
